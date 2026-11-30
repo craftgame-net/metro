@@ -125,11 +125,16 @@ object EditMenu {
     ) {
         val holder = MetroMenuHolder("line-settings", null, block, lineId = line.id)
         val speed = line.speed?.toString() ?: text(plugin, "item.auto")
+        val protection = ProtectionEditor.describe(plugin, line)
         val buttons =
             listOf(
                 Button("line-name", item(Material.NAME_TAG, text(plugin, "item.name"))),
                 Button("line-icon", item(Material.ITEM_FRAME, text(plugin, "item.icon"))),
                 Button("line-speed", item(Material.WIND_CHARGE, text(plugin, "item.line-speed"), now(plugin, speed))),
+                Button(
+                    "line-protection",
+                    item(Material.SHIELD, text(plugin, "item.line-protection"), now(plugin, protection)),
+                ),
                 Button("line-delete", item(DELETE_ICON, text(plugin, "item.delete"))),
                 backButton(plugin, "__back__"),
             )

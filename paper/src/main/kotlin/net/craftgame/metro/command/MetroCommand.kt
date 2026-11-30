@@ -158,8 +158,10 @@ class MetroCommand(
         }
         plugin.metroConfig.reload()
         plugin.dataStore.load()
+        plugin.protection.refresh()
         EdgeBuilder.clearReport()
         plugin.networkPreview.restart()
+        plugin.protectionPreview.start()
         sender.sendMessage(
             Text.of(
                 plugin.metroConfig.message(
@@ -209,6 +211,7 @@ class MetroCommand(
                 val report = result.getOrNull()
                 if (report != null) {
                     if (!plugin.dataStore.save()) tell("editor.not-saved")
+                    plugin.protection.refresh()
                     warnings.sendSummary(target(), report)
                 }
             }

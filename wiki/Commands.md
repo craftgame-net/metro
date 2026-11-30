@@ -18,6 +18,7 @@ Riders need no command, only `metro.ride` (everyone has it by default). See
 | `/metro editor` | Turn editor mode on or off. | [[Editor-Mode]] |
 | `/metro crowbar` | Get the crowbar. | [[Editor-Mode]] |
 | `/metro line create\|name\|icon\|speed\|delete ...` | Edit lines. | [[Lines]] |
+| `/metro line protection ...` | Set the protected area of a line. | [[Protection]] |
 | `/metro station create\|name\|icon\|terminal\|line\|list\|teleport\|delete ...` | Edit and find stations. | [[Stations-and-Platforms]] |
 | `/metro platform add\|name\|icon\|heading\|delete ...` | Edit platforms. | [[Stations-and-Platforms]] |
 | `/metro anchor set\|clear ...` | Set or remove an anchor. | [[Anchors]] |

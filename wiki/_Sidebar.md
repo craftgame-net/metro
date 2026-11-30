@@ -7,6 +7,7 @@
 - [[Stations-and-Platforms]]
 - [[Anchors]]
 - [[Junctions]]
+- [[Protection]]
 - [[Maintenance]]
 
 **Reference**

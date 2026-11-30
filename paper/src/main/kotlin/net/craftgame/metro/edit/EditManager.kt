@@ -156,6 +156,10 @@ class EditManager(
                 player.closeInventory()
                 prompt(player, "editor.command-line-speed", "/metro line speed ${line.id} ")
             }
+            "line-protection" -> {
+                player.closeInventory()
+                prompt(player, "editor.command-line-protection", "/metro line protection ${line.id} ")
+            }
             "line-delete" -> if (block != null) EditMenu.openLineDeleteConfirm(plugin, player, block, line)
             "__back__" -> if (block != null) EditMenu.openStations(plugin, player, block, line)
         }

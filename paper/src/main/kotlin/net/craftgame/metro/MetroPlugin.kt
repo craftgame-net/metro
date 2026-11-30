@@ -15,13 +15,18 @@ import net.craftgame.metro.listener.CartProtectionListener
 import net.craftgame.metro.listener.EditListener
 import net.craftgame.metro.listener.InteractListener
 import net.craftgame.metro.listener.MenuListener
+import net.craftgame.metro.listener.PlayerProtectionListener
+import net.craftgame.metro.listener.ProtectionGuard
 import net.craftgame.metro.listener.RideCleanupListener
 import net.craftgame.metro.listener.RideGuardListener
+import net.craftgame.metro.listener.WorldProtectionListener
 import net.craftgame.metro.platform.PaperRailWorlds
 import net.craftgame.metro.platform.PaperScheduler
 import net.craftgame.metro.platform.Scheduler
 import net.craftgame.metro.preview.HoverLabel
 import net.craftgame.metro.preview.NetworkPreview
+import net.craftgame.metro.preview.ProtectionPreview
+import net.craftgame.metro.protection.ProtectionCache
 import net.craftgame.metro.rail.RailWorlds
 import net.craftgame.metro.ride.BoardingService
 import net.craftgame.metro.ride.CartController
@@ -76,6 +81,12 @@ class MetroPlugin : JavaPlugin() {
     lateinit var chunkTickets: ChunkTickets
         private set
 
+    /** The protected area around the stored routes, built again after every data or config change. */
+    lateinit var protection: ProtectionCache
+        private set
+    lateinit var protectionPreview: ProtectionPreview
+        private set
+
     /** Tags a cart with its ride id in the cart's persistent data, so orphaned carts can be found and removed. */
     val rideKey: NamespacedKey by lazy { NamespacedKey(this, "ride") }
 
@@ -118,18 +129,24 @@ class MetroPlugin : JavaPlugin() {
         networkPreview = NetworkPreview(this)
         hoverLabel = HoverLabel(this).also { it.start() }
         chunkPreloader = ChunkPreloader(this)
+        protection = ProtectionCache(dataStore) { metroConfig.protection }.also { it.refresh() }
+        protectionPreview = ProtectionPreview(this)
 
         val cleanup = RideCleanupListener(this)
         cleanup.cleanupLoaded()
 
         controller = CartController(this).also { it.start() }
         networkPreview.start()
+        protectionPreview.start()
 
         server.pluginManager.registerEvents(EditListener(this), this)
         server.pluginManager.registerEvents(InteractListener(this), this)
         server.pluginManager.registerEvents(MenuListener(this), this)
         server.pluginManager.registerEvents(RideGuardListener(this), this)
         server.pluginManager.registerEvents(CartProtectionListener(this), this)
+        val guard = ProtectionGuard(this)
+        server.pluginManager.registerEvents(PlayerProtectionListener(this, guard), this)
+        server.pluginManager.registerEvents(WorldProtectionListener(guard), this)
         server.pluginManager.registerEvents(cleanup, this)
 
         lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) { event ->

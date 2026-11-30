@@ -95,6 +95,21 @@ travel time, so speeds can also change which way a ride goes.
 
 A negative value is used as 0.
 
+### protection
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `enabled` | `true` | Protect every line that has no `on` or `off` of its own. |
+| `each-side` | 5 | Blocks to the left and to the right of the rail. 1 to 16. |
+| `below` | 2 | Blocks under the rail block: the floor and the foundation. 1 to 16. |
+| `above` | 6 | Blocks over the rail block, where the cart rides. 2 to 16. |
+
+A value outside these limits is set to the nearest one, with a warning in the
+server log. Smaller sizes would leave open the block the rail rests on, the
+blocks next to it, or the space the cart passes through on a slope.
+The rail block itself is always protected. A line can set its own values; see
+[[Protection]]. Changes here apply after `/metro reload` or `/metro rebuild`.
+
 ### Other keys
 
 | Key | Default | Meaning |
@@ -103,7 +118,8 @@ A negative value is used as 0.
 | `gui.destination-material` | `COMPASS` | Station icon in the boarding menu when a station has none. |
 | `authoring.crowbar-material` | `TRIDENT` | Item used as the crowbar. |
 | `rebuild.max-search` | 5000 | Rail blocks one search may visit during a rebuild (at least 16). See [Search gave up](Maintenance#search-gave-up). |
-| `preview.enabled` | `true` | Show the route particles in editor mode. |
+| `preview.enabled` | `true` | Show the route particles and the edge of the protected area. |
 | `preview.route-color` | `#FFFFFF` | Colour of the route particles. |
+| `preview.protection-color` | `#FF4FD8` | Colour of the edge of the protected area. |
 | `preview.interval` | 10 | Ticks between two particle frames (at least 2). |
 | `preview.radius` | 48 | Particles are shown only within this many blocks of you. |

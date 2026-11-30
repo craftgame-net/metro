@@ -98,7 +98,7 @@ Read these before changing the named code. Only the nested `CLAUDE.md` files loa
 - `docs/architecture/routing-and-riding.md`: when changing `Router`, `RoutePlanner`, `BoardingService`, `Rides`,
   `Ride`, `SpeedProfile`, `Steering`, `StallTracker`, chunk holds, `players.yml` or rider rescue.
 - `docs/architecture/editing-and-debug.md`: when changing `EditManager`, editor menus, `PointEditor`, `HoverLabel`,
-  command permissions, `DebugLog`, `DebugHub` or `/metro debug`.
+  command permissions, `DebugLog`, `DebugHub`, `/metro debug` or the `protection` package.
 - `wiki/CLAUDE.md`: when editing `wiki/**`; it loads automatically in that directory.
 - `core/CLAUDE.md`: `:core` rules, YAML format, test helpers. `paper/CLAUDE.md`: `:paper` rules, commands, `lang.yml`,
   `config.yml`.

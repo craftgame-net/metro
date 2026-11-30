@@ -86,6 +86,10 @@ editor:
   line-icon-set: "&aLine icon: &f{icon}"
   line-speed-set: "&aLine &f{id}&a speed: &f{speed}"
   line-speed-clamped: "&e{speed} is above speed.max-cruise; using &f{max}"
+  line-protection-set: "&aLine &f{id}&a protection: &f{value}"
+  protection-shape: "{each-side} blocks each side, {below} below, {above} above"
+  invalid-protection-state: "&cUnknown protection setting '{state}' (on, off or auto)"
+  invalid-protection-size: "&cInvalid size '{blocks}' ({min} to {max} blocks, or auto)"
   platform-name-set: "&aPlatform name: &f{name}"
   platform-icon-set: "&aPlatform icon: &f{icon}"
   platform-heading-set: "&aDirection of travel: &f{heading}"
@@ -104,6 +108,7 @@ editor:
   command-line-name: "&eClick to set the line name - &f{command}"
   command-line-icon: "&eClick to set the line icon - &f{command}"
   command-line-speed: "&eClick to set the line speed (a number, or auto) - &f{command}"
+  command-line-protection: "&eClick to set the line protection (on, off, auto, or each-side, below or above and a size) - &f{command}"
   command-station-name: "&eClick to set the station name - &f{command}"
   command-station-icon: "&eClick to set the station icon - &f{command}"
   command-platform-name: "&eClick to set the platform name - &f{command}"
@@ -113,7 +118,7 @@ editor:
   no-target: "&cNo block in sight and no coordinates given"
   unknown-role: "&cUnknown anchor role '{role}'"
   unknown-heading: "&cUnknown direction '{heading}' (north, east, south, west, auto)"
-  usage-line: "&6/metro line&7: &fcreate <id> &8| &fname <line> <name> &8| &ficon <line> <item> &8| &fspeed <line> <speed|auto> &8| &fdelete <line>"
+  usage-line: "&6/metro line&7: &fcreate <id> &8| &fname <line> <name> &8| &ficon <line> <item> &8| &fspeed <line> <speed|auto> &8| &fprotection <line> <on|off|auto> &8| &fprotection <line> <each-side|below|above> <blocks|auto> &8| &fdelete <line>"
   usage-station: "&6/metro station&7: &fcreate <line> <id> &8| &fname <station> <name> &8| &ficon <station> <item> &8| &fdelete <station> &8| &fterminal <station> [on|off] &8| &fline <station> <line> &8| &flist [line] [page] &8| &fteleport <station> [platform]"
   usage-platform: "&6/metro platform&7: &fadd <station> &8| &fname <station> <platform> <name> &8| &ficon <station> <platform> <item> &8| &fdelete <station> <platform> &8| &fheading <station> <platform> [direction]"
   usage-anchor: "&6/metro anchor&7: &fset <station> <platform> <role> [x y z] &8| &fclear <station> <platform> <role> &8| &7roles: board, begin, out, in, eject, land"
@@ -212,6 +217,7 @@ item:
   junction-turns: "&6Turns"
   junction-speed: "&bSpeed"
   line-speed: "&bSpeed"
+  line-protection: "&5Protection"
   confirm-delete: "&cYes, delete"
   confirm-delete-line-lore: "&7With {count} station(s)"
   cancel: "&7Cancel"
@@ -250,6 +256,9 @@ hover:
   junction-label: "{color}{kind} &7{id}{turns}{speed}"
   turns-off: " turns off"
   speed: " speed {speed}"
+
+protection:
+  refused: "&cThis is the metro. Only builders in editor mode can change it"
 
 debug:
   prefix-1: "&a[DL1]"

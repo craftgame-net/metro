@@ -16,6 +16,7 @@ up by trusted players who know what they are doing.
 - [[Stations-and-Platforms]]: stations, platforms and terminal stations
 - [[Anchors]]: the points that tell the plugin where to board and get off
 - [[Junctions]]: links between lines
+- [[Protection]]: the protected area around the rails
 - [[Maintenance]]: rebuild, reload, `/metro issues` and every rebuild warning
 
 ## Reference

@@ -5,6 +5,8 @@ import net.craftgame.metro.debug.DebugLevel
 import net.craftgame.metro.debug.DebugLog
 import net.craftgame.metro.geo.Cardinal
 import net.craftgame.metro.geo.Point
+import net.craftgame.metro.protection.Protection
+import net.craftgame.metro.protection.ProtectionShape
 import org.yaml.snakeyaml.error.YAMLException
 import java.io.File
 import java.io.IOException
@@ -51,6 +53,9 @@ class DataStore(
     /** Stored speeds that [speed] rejected during the current [load]. */
     private var invalidSpeeds = 0
 
+    /** Stored protection values that [readProtection] rejected during the current [load]. */
+    private var invalidProtection = 0
+
     override fun addStation(
         lineId: String,
         station: Station,
@@ -79,6 +84,7 @@ class DataStore(
         unloadedEdges.clear()
         loadFailed = false
         invalidSpeeds = 0
+        invalidProtection = 0
         if (!file.exists()) return
 
         val yaml = read() ?: return
@@ -92,6 +98,13 @@ class DataStore(
             logger.warning(
                 "Metro: ignored $invalidSpeeds speed(s) in ${file.name} that are not a number of at least " +
                     "${Speeds.MIN}; those run at the default speed until set again",
+            )
+        }
+        if (invalidProtection > 0) {
+            logger.warning(
+                "Metro: ignored $invalidProtection protection value(s) in ${file.name} that are not on, off or an " +
+                    "allowed number of blocks (each-side and below 1, above 2, at most ${ProtectionShape.MAX}); " +
+                    "those use the config until set again",
             )
         }
 
@@ -142,7 +155,25 @@ class DataStore(
                     speed = speed(entry, "speed"),
                 )
             line.stations.addAll(entry.stringList("stations"))
+            entry.section("protection")?.let { readProtection(it, line.protection) }
             lineMap[id] = line
+        }
+    }
+
+    /** Fills [into] from a line's `protection` section. A value of the wrong kind is skipped and counted. */
+    private fun readProtection(
+        section: YamlSection,
+        into: Protection,
+    ) {
+        if ("enabled" in section) {
+            into.enabled = section["enabled"] as? Boolean
+            if (into.enabled == null) invalidProtection++
+        }
+        for (size in ProtectionShape.Size.entries) {
+            if (size.key !in section) continue
+            val blocks = (section[size.key] as? Int)?.takeIf(size::valid)
+            if (blocks == null) invalidProtection++
+            into[size] = blocks
         }
     }
 
@@ -376,9 +407,18 @@ class DataStore(
             entry["icon"] = line.icon
             entry["stations"] = line.stations.toList()
             line.speed?.let { entry["speed"] = it }
+            if (!line.protection.isAuto) entry["protection"] = protectionMap(line.protection)
             lines[id] = entry
         }
         return lines
+    }
+
+    /** Writes only the values that are set. */
+    private fun protectionMap(protection: Protection): Map<String, Any?> {
+        val map = LinkedHashMap<String, Any?>()
+        protection.enabled?.let { map["enabled"] = it }
+        for (size in ProtectionShape.Size.entries) protection[size]?.let { map[size.key] = it }
+        return map
     }
 
     private fun stationsMap(): Map<String, Any?> {

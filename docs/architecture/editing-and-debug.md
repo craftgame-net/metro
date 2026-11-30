@@ -26,3 +26,26 @@ Editor traps and the debug log rules. Permissions are in `paper/CLAUDE.md`.
 - `ConsoleDebugSink` logs at INFO, because Paper hides the finer levels.
 - Log only on the server thread. The hub has no locks, and `SnapshotWriter` runs on its own thread, so log a save
   before the hand-off.
+
+## Protection
+
+- `ProtectionArea` (`:core`) is built from the stored edge points, not from the rails. `ProtectionCache` builds it
+  on enable, after `/metro rebuild` and on `/metro reload`, never on an editor save: a full build of a large network
+  takes tens of milliseconds on the main thread. Line protection edits prompt for a rebuild like other edits.
+- Every rail block protects the columns within `eachSide` on both axes, so turns, route ends and diagonal track need
+  no special case. A column takes its height from the nearest rail block (by x + z distance), so slopes stay exact.
+- An edge is split into stretches of 16 rail blocks, indexed by chunk. A stretch also looks `eachSide` blocks into
+  its neighbours when it picks the nearest rail block, so heights do not jump where stretches meet. `contains` scans
+  the blocks of the few stretches whose box holds the point; keep it cheap, because the protection listeners call it for
+  every fluid flow and piston move.
+- `ProtectionOutline` draws the border of each rail block's square where the next or previous rail block does not
+  cover it, and hides a face whose outside block is protected, so overlapping tracks draw one outline.
+- An edge takes the settings of a line only when all its station ends are on that line. Junction-only edges and edges
+  between two lines take the config. A line `on` wins over `protection.enabled: false`.
+- Platform `board` and `land` anchors get a small box of their own (`ProtectionArea.ANCHOR`), since they may lie
+  off the route.
+- `PlayerProtectionListener` (player actions and use of blocks) and `WorldProtectionListener` (everything else) share
+  `ProtectionGuard`. They run at `HIGH` with `ignoreCancelled`, so a region plugin can deny a change but not allow
+  one. Only `EditManager.isEditing` lets a player through, not a permission. The `board` block stays usable:
+  `InteractListener` opens the boarding menu at `NORMAL`, before the use is denied. Mob spawns are cancelled at the
+  spawn location for every reason but `COMMAND` and `CUSTOM`.

@@ -1,6 +1,8 @@
 package net.craftgame.metro.config
 
 import net.craftgame.metro.MetroPlugin
+import net.craftgame.metro.protection.ProtectionDefaults
+import net.craftgame.metro.protection.ProtectionShape
 import net.craftgame.metro.ride.RideTime
 import net.craftgame.metro.ride.SpeedProfile
 import net.craftgame.metro.util.Icons
@@ -62,9 +64,17 @@ class MetroConfig(
     var maxSearch = DEFAULT_MAX_SEARCH
         private set
 
+    /** The `protection:` section: what lines without their own settings get. */
+    var protection = ProtectionDefaults()
+        private set
+
     var previewEnabled = true
         private set
     var routeColor = Color.fromRGB(Palette.ROUTE)
+        private set
+
+    /** Colour of the protected area outline (`preview.protection-color`). */
+    var protectionColor = Color.fromRGB(Palette.PROTECTION)
         private set
 
     /** Ticks between two preview frames (`preview.interval`). */
@@ -124,8 +134,20 @@ class MetroConfig(
 
         maxSearch = config.getInt("rebuild.max-search", DEFAULT_MAX_SEARCH).coerceAtLeast(MIN_MAX_SEARCH)
 
+        protection =
+            ProtectionDefaults(
+                enabled = config.getBoolean("protection.enabled", true),
+                shape =
+                    ProtectionShape(
+                        eachSide = config.getInt("protection.each-side", ProtectionShape.DEFAULT_EACH_SIDE),
+                        below = config.getInt("protection.below", ProtectionShape.DEFAULT_BELOW),
+                        above = config.getInt("protection.above", ProtectionShape.DEFAULT_ABOVE),
+                    ).validated("protection", warn),
+            )
+
         previewEnabled = config.getBoolean("preview.enabled", true)
         routeColor = color(config.getString("preview.route-color"), Palette.ROUTE)
+        protectionColor = color(config.getString("preview.protection-color"), Palette.PROTECTION)
         previewInterval =
             config.getInt("preview.interval", DEFAULT_PREVIEW_INTERVAL).coerceAtLeast(MIN_PREVIEW_INTERVAL)
         previewRadius = config.getInt("preview.radius", DEFAULT_PREVIEW_RADIUS).coerceAtLeast(1)

@@ -52,6 +52,6 @@ class MenuLayoutTest {
         assertEquals(listOf(0, 1, 2), MenuLayout.JunctionPoint.KINDS)
         assertEquals(listOf(4, 5), MenuLayout.JunctionPoint.SETTINGS)
         assertEquals(8, MenuLayout.JunctionPoint.DELETE)
-        assertEquals(listOf(0, 2, 4, 6), MenuLayout.LineSettings.BUTTONS)
+        assertEquals(listOf(0, 1, 3, 4, 6), MenuLayout.LineSettings.BUTTONS)
     }
 }

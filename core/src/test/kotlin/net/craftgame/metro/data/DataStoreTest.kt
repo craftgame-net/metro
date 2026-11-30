@@ -55,7 +55,10 @@ class DataStoreTest {
     @Test
     fun everyFieldSurvivesARoundTrip() {
         val store = store()
-        store.createLine("red", "Red", "REDSTONE_BLOCK")!!.speed = 0.9
+        val red = store.createLine("red", "Red", "REDSTONE_BLOCK")!!
+        red.speed = 0.9
+        red.protection.enabled = false
+        red.protection.below = 3
         val central = Station("central", "Central", "world", icon = "STONE", terminal = true)
         central.addPlatform(
             Platform(
@@ -88,6 +91,31 @@ class DataStoreTest {
     }
 
     @Test
+    fun protectionValuesOfTheWrongKindAreSkippedWithAWarning() {
+        write(
+            """
+            lines:
+              red:
+                display: Red
+                protection:
+                  enabled: maybe
+                  each-side: 4
+                  below: 17
+                  above: '6'
+            """,
+        )
+        val warnings = ArrayList<String>()
+
+        val protection = loaded(warnings).lines.getValue("red").protection
+
+        assertNull(protection.enabled)
+        assertEquals(4, protection.eachSide)
+        assertNull(protection.below)
+        assertNull(protection.above)
+        assertTrue(warnings.any { "ignored 3 protection value(s)" in it }, warnings.toString())
+    }
+
+    @Test
     fun unsetValuesAreLeftOutOfTheFile() {
         val store = store()
         store.createLine("blue", "Blue", "COMPASS")
@@ -99,6 +127,7 @@ class DataStoreTest {
 
         val yaml = saved()
         assertNull(yaml.at("lines.blue.speed"))
+        assertNull(yaml.at("lines.blue.protection"))
         assertNull(yaml.at("stations.a.terminal"))
         assertNull(yaml.at("junctions.j.turns"))
         assertNull(yaml.at("junctions.j.speed"))

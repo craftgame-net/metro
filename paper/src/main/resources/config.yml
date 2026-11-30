@@ -36,8 +36,17 @@ authoring:
 rebuild:
   max-search: 5000                # rail blocks one path search may visit before giving up
 
+protection:               # blocks near the rails; only players in Metro editor mode can change them
+  enabled: true           # protect lines that have no on or off of their own (/metro line protection)
+  each-side: 5            # blocks to the left and to the right of the rail (1-16)
+  below: 2                # blocks under the rail block: floor and foundation (1-16)
+  above: 6                # blocks over the rail block, where the cart rides (2-16)
+  # The rail block itself is always protected. The area covers the routes of the last /metro rebuild.
+  # A line can set its own values with /metro line protection; they apply with the next rebuild.
+
 preview:
   enabled: true
   route-color: "#FFFFFF"
+  protection-color: "#FF4FD8"     # edge of the protected area, shown in editor mode
   interval: 10                    # ticks between preview frames (at least 2)
   radius: 48                      # draw only within this many blocks of each editor

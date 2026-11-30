@@ -56,6 +56,7 @@ class EditListener(
         plugin.editManager.forget(player)
         plugin.pointEditor.forget(player)
         plugin.hoverLabel.forget(player)
+        plugin.protectionPreview.forget(player)
         plugin.debugLog.stop(player.uniqueId)
     }
 
