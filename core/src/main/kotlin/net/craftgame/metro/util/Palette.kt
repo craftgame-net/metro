@@ -9,6 +9,7 @@ import java.util.Locale
  */
 object Palette {
     const val ROUTE = 0xFFFFFF
+    const val PROTECTION = 0xFF4FD8
     const val BOARD = 0x9CFF2E
     const val BEGIN = 0x2ED573
     const val OUT = 0x00FF40

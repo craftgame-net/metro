@@ -43,15 +43,8 @@ class InteractListener(
             else -> false
         }
 
-    private fun boardAt(block: Block): Pair<Station, String>? {
-        val point = block.location.toPoint()
-        for (station in plugin.dataStore.stations.values) {
-            for (platform in station.platforms) {
-                if (platform.board?.sameBlock(point) == true) return station to platform.id
-            }
-        }
-        return null
-    }
+    private fun boardAt(block: Block): Pair<Station, String>? =
+        plugin.dataStore.boardAt(block.location.toPoint())?.let { (station, platform) -> station to platform.id }
 
     private fun isButton(block: Block): Boolean = Tag.BUTTONS.isTagged(block.type)
 

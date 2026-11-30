@@ -11,6 +11,8 @@ import net.craftgame.metro.MetroPlugin
 import net.craftgame.metro.config.Permissions
 import net.craftgame.metro.edit.EDIT_REACH
 import net.craftgame.metro.edit.LineSpeedEditor
+import net.craftgame.metro.edit.ProtectionEditor
+import net.craftgame.metro.protection.ProtectionShape
 import net.craftgame.metro.util.Text
 import org.bukkit.Location
 import org.bukkit.entity.Player
@@ -71,13 +73,44 @@ class EditNodes(
                             },
                     ),
                 ),
-            ).then(
+            ).then(protection())
+            .then(
                 Commands.literal("delete").then(
                     lineArg(suggestions).playerAction(plugin) { player, context ->
                         plugin.editManager.confirmDeleteLine(player, context.getArgument("line", String::class.java))
                     },
                 ),
             )
+
+    /** `protection <line> <on|off|auto>` and `protection <line> <size> <blocks|auto>`, one literal per size. */
+    private fun protection(): LiteralArgumentBuilder<CommandSourceStack> {
+        fun line(context: CommandContext<CommandSourceStack>): String = context.getArgument("line", String::class.java)
+
+        val line =
+            lineArg(suggestions).then(
+                Commands
+                    .argument("state", StringArgumentType.word())
+                    .suggests(suggestions.protectionStates)
+                    .playerAction(plugin) { player, context ->
+                        val state = context.getArgument("state", String::class.java)
+                        ProtectionEditor.setEnabled(plugin, player, line(context), state)
+                    },
+            )
+        for (size in ProtectionShape.Size.entries) {
+            line.then(
+                Commands.literal(size.key).then(
+                    Commands
+                        .argument("blocks", StringArgumentType.word())
+                        .suggests(suggestions.protectionSizes)
+                        .playerAction(plugin) { player, context ->
+                            val blocks = context.getArgument("blocks", String::class.java)
+                            ProtectionEditor.setSize(plugin, player, line(context), size, blocks)
+                        },
+                ),
+            )
+        }
+        return Commands.literal("protection").then(line)
+    }
 
     fun station(): LiteralArgumentBuilder<CommandSourceStack> =
         Commands
