@@ -19,7 +19,9 @@ In editor mode the plugin draws particles near you (48 blocks by default,
 
 - a white line along every route the plugin knows;
 - a coloured puff on every anchor and junction. The colour is the same as the
-  anchor or junction name in the menus.
+  anchor or junction name in the menus;
+- pink lines along the edge of the protected area around the rails (see
+  [[Protection]]).
 
 Look at an anchor or a junction (up to 6 blocks away, also through blocks) and
 a label floats above it:

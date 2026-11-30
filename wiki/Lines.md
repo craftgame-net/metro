@@ -46,6 +46,7 @@ Before it deletes, the menu shows how many stations go with the line.
 | `/metro line name <line> <name>` | Set the name riders see. |
 | `/metro line icon <line> <item>` | Set the menu icon. |
 | `/metro line speed <line> <speed\|auto>` | Set the line's own speed, or go back to `speed.cruise`. |
+| `/metro line protection <line> ...` | Set the protected area around the line's rails. See [[Protection]]. |
 | `/metro line delete <line>` | Delete the line and its stations at once. It does not ask first. |
 
 An id uses only lowercase letters, digits, `_` and `-`; the command refuses any

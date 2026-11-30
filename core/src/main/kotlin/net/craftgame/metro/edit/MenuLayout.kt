@@ -60,9 +60,9 @@ object MenuLayout {
         val BUTTONS = listOf(2, 4, 6, 8)
     }
 
-    /** Slots of the line settings menu. */
+    /** Slots of the line settings menu: name and icon, speed and protection, then Delete. */
     object LineSettings {
-        val BUTTONS = listOf(0, 2, 4, 6)
+        val BUTTONS = listOf(0, 1, 3, 4, 6)
     }
 
     /** Returns the slots for [count] buttons in a one-row menu, centred and between the header and Back slots. */

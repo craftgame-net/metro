@@ -1,5 +1,7 @@
 package net.craftgame.metro.data
 
+import net.craftgame.metro.geo.Point
+
 /**
  * Lines, stations, junctions and edges in memory. Mutators do not save. Subclasses that keep more state about
  * an id override the open mutators and call them.
@@ -43,6 +45,15 @@ open class Network {
     fun lineOf(stationId: String): Line? = stationLine[stationId]?.let { lineMap[it] }
 
     fun lineIdOf(stationId: String): String? = stationLine[stationId]
+
+    /** Returns the station and platform whose `board` anchor is in the block at [point], or null. */
+    fun boardAt(point: Point): Pair<Station, Platform>? {
+        for (station in stationMap.values) {
+            val platform = station.platforms.firstOrNull { it.board?.sameBlock(point) == true }
+            if (platform != null) return station to platform
+        }
+        return null
+    }
 
     /** Returns the line's stations in line order. Stations without an object (see subclasses) are left out. */
     fun stationsOf(lineId: String): List<Station> = lineMap[lineId]?.stations.orEmpty().mapNotNull { stationMap[it] }

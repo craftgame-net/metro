@@ -16,8 +16,9 @@ class CartProtectionListener(
 ) : Listener {
     @EventHandler
     fun onCollision(event: VehicleEntityCollisionEvent) {
-        val cart = event.vehicle as? Minecart ?: return
-        if (cart.isMetroCart(plugin)) event.isCancelled = true
+        val cart = event.vehicle as? Minecart
+        val other = event.entity as? Minecart
+        if (cart?.isMetroCart(plugin) == true || other?.isMetroCart(plugin) == true) event.isCancelled = true
     }
 
     @EventHandler
