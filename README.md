@@ -24,7 +24,7 @@ yourself (see below) or drop in a release jar.
 | --- | --- | --- |
 | `/metro editor` | `metro.build` | toggle edit mode |
 | `/metro crowbar` | `metro.build` | get the editor tool |
-| `/metro line create\|name\|icon\|speed\|delete ...` | `metro.build` | edit lines |
+| `/metro line create\|name\|icon\|speed\|color\|delete ...` | `metro.build` | edit lines |
 | `/metro station create\|name\|icon\|terminal\|line\|list\|teleport\|delete ...` | `metro.build` | edit and find stations |
 | `/metro platform add\|name\|icon\|heading\|delete ...` | `metro.build` | edit platforms |
 | `/metro anchor set\|clear ...` | `metro.build` | set or remove an anchor |

@@ -10,6 +10,7 @@ import io.papermc.paper.command.brigadier.Commands
 import net.craftgame.metro.MetroPlugin
 import net.craftgame.metro.config.Permissions
 import net.craftgame.metro.edit.EDIT_REACH
+import net.craftgame.metro.edit.LineColorEditor
 import net.craftgame.metro.edit.LineSpeedEditor
 import net.craftgame.metro.edit.ProtectionEditor
 import net.craftgame.metro.protection.ProtectionShape
@@ -73,7 +74,8 @@ class EditNodes(
                             },
                     ),
                 ),
-            ).then(protection())
+            ).then(color())
+            .then(protection())
             .then(
                 Commands.literal("delete").then(
                     lineArg(suggestions).playerAction(plugin) { player, context ->
@@ -81,6 +83,24 @@ class EditNodes(
                     },
                 ),
             )
+
+    private fun color(): LiteralArgumentBuilder<CommandSourceStack> =
+        Commands.literal("color").then(
+            lineArg(suggestions).then(
+                // Greedy, because a single-word argument does not take `#`.
+                Commands
+                    .argument("color", StringArgumentType.greedyString())
+                    .suggests(suggestions.lineColors)
+                    .playerAction(plugin) { player, context ->
+                        LineColorEditor.set(
+                            plugin,
+                            player,
+                            context.getArgument("line", String::class.java),
+                            context.getArgument("color", String::class.java),
+                        )
+                    },
+            ),
+        )
 
     /** `protection <line> <on|off|auto>` and `protection <line> <size> <blocks|auto>`, one literal per size. */
     private fun protection(): LiteralArgumentBuilder<CommandSourceStack> {

@@ -57,6 +57,7 @@ class DataStoreTest {
         val store = store()
         val red = store.createLine("red", "Red", "REDSTONE_BLOCK")!!
         red.speed = 0.9
+        red.color = 0x00AA0F
         red.protection.enabled = false
         red.protection.below = 3
         val central = Station("central", "Central", "world", icon = "STONE", terminal = true)
@@ -621,5 +622,22 @@ class DataStoreTest {
         // An edge needs only one known end to load: the other may be built later.
         assertEquals(listOf("toOdd"), store.edges.keys.toList())
         assertEquals(1, warnings.count { "unknown kind 'ramp'" in it })
+    }
+
+    @Test
+    fun anInvalidLineColorIsIgnoredWithAWarning() {
+        write(
+            """
+            lines:
+              red: {display: Red, color: crimson, stations: []}
+              blue: {display: Blue, color: '#0000ff', stations: []}
+            """,
+        )
+        val warnings = ArrayList<String>()
+        val store = loaded(warnings)
+
+        assertNull(store.lines.getValue("red").color)
+        assertEquals(0x0000FF, store.lines.getValue("blue").color)
+        assertTrue(warnings.single().contains("crimson"))
     }
 }

@@ -7,6 +7,7 @@ import net.craftgame.metro.geo.Cardinal
 import net.craftgame.metro.geo.Point
 import net.craftgame.metro.protection.Protection
 import net.craftgame.metro.protection.ProtectionShape
+import net.craftgame.metro.util.HexColor
 import org.yaml.snakeyaml.error.YAMLException
 import java.io.File
 import java.io.IOException
@@ -153,6 +154,7 @@ class DataStore(
                     display = entry.string("display") ?: id,
                     icon = icon(entry.string("icon")) ?: "COMPASS",
                     speed = speed(entry, "speed"),
+                    color = color(id, entry),
                 )
             line.stations.addAll(entry.stringList("stations"))
             val protection = entry.section("protection")
@@ -163,6 +165,17 @@ class DataStore(
             }
             lineMap[id] = line
         }
+    }
+
+    /** Null when the colour is unset or, with a warning, when it is not `#RRGGBB`. */
+    private fun color(
+        lineId: String,
+        entry: YamlSection,
+    ): Int? {
+        val raw = entry.string("color") ?: return null
+        val color = HexColor.parse(raw)
+        if (color == null) logger.warning("Metro: line '$lineId': ignored color '$raw', expected '#RRGGBB' in quotes")
+        return color
     }
 
     /** Fills [into] from a line's `protection` section. A value of the wrong kind is skipped and counted. */
@@ -412,6 +425,7 @@ class DataStore(
             entry["icon"] = line.icon
             entry["stations"] = line.stations.toList()
             line.speed?.let { entry["speed"] = it }
+            line.color?.let { entry["color"] = HexColor.format(it) }
             if (!line.protection.isAuto) entry["protection"] = protectionMap(line.protection)
             lines[id] = entry
         }

@@ -61,6 +61,8 @@ class Suggestions(
             )
         }
 
+    val lineColors: SuggestionProvider<CommandSourceStack> = provider { LINE_COLORS }
+
     val protectionStates: SuggestionProvider<CommandSourceStack> = provider { PROTECTION_STATES }
 
     val protectionSizes: SuggestionProvider<CommandSourceStack> = provider { PROTECTION_SIZES }
@@ -93,6 +95,7 @@ class Suggestions(
         val HEADINGS = listOf("north", "east", "south", "west", "auto")
         val JUNCTION_KINDS = listOf("split", "join", "cross")
         val JUNCTION_SPEEDS = listOf("auto")
+        val LINE_COLORS = listOf("auto", "#")
         val PROTECTION_STATES = listOf("on", "off", "auto")
         val PROTECTION_SIZES = listOf("auto")
     }
