@@ -31,6 +31,9 @@ val metroVersion = gitVersion()
 /** The version for file names: `+` is awkward in URLs and release asset names. */
 val fileVersion by extra(metroVersion.replace('+', '-'))
 
+/** Shared by the modules that compile against the server API. */
+val paperApi by extra("io.papermc.paper:paper-api:26.1.2.build.74-stable")
+
 subprojects {
     group = "net.craftgame"
     version = metroVersion

@@ -4,6 +4,7 @@
 val snakeYaml = "org.yaml:snakeyaml:2.2"
 
 dependencies {
+    "implementation"(project(":api"))
     "compileOnly"(snakeYaml)
     "testImplementation"(snakeYaml)
 }

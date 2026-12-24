@@ -11,7 +11,7 @@ matching page when behaviour that players see changes. The rules for editing it 
 ## Commands
 
 ```shell
-./gradlew build # compile + ktlint + detekt + tests, both modules; jar -> build/libs/Metro-Paper-<version>.jar
+./gradlew build # compile + ktlint + detekt + tests, all modules; jar -> build/libs/Metro-Paper-<version>.jar
 ./gradlew test # tests only
 ./gradlew :core:test --tests 'net.craftgame.metro.route.RouterTest' # one class (name its module)
 ./gradlew :core:test --tests 'net.craftgame.metro.route.RouterTest.someName' # one method
@@ -22,8 +22,8 @@ matching page when behaviour that players see changes. The rules for editing it 
 
 ## Build traps
 
-- Two modules: `:core` (`core/`) and `:paper` (`paper/`). Shared build settings (Kotlin, toolchain 25,
-  `allWarningsAsErrors`, ktlint, detekt, JUnit) are in the root `build.gradle.kts`.
+- Three modules: `:api` (`api/`), `:core` (`core/`) and `:paper` (`paper/`). Shared build settings (Kotlin, toolchain
+  25, `allWarningsAsErrors`, ktlint, detekt, JUnit) are in the root `build.gradle.kts`.
 - `allWarningsAsErrors` is on: any compiler warning fails the build.
 - ktlint (`ktlint_official`) allows 140 characters per line (`.editorconfig`), but detekt's default `MaxLineLength` is
   120. Keep lines within 120. Write multi-parameter functions with one parameter per line.
@@ -32,9 +32,9 @@ matching page when behaviour that players see changes. The rules for editing it 
 - `:paper` sets `config/detekt/baseline.xml` for detekt; `baseline-main.xml` sits next to it. Both hold only
   `EditManager`'s `TooManyFunctions`, and `:core` has none. Add no entries. Renaming a baselined function changes its
   key, so update the entry.
-- `:paper` writes the plugin jar to the root `build/libs/Metro-Paper-<version>.jar` with `:core`'s classes unpacked
-  into it. The version comes from the latest `v*` git tag (`gitVersion()` in the root `build.gradle.kts`), so a build
-  needs the git history.
+- `:paper` writes the plugin jar to the root `build/libs/Metro-Paper-<version>.jar` with the classes of `:api` and
+  `:core` unpacked into it. The version comes from the latest `v*` git tag (`gitVersion()` in the root
+  `build.gradle.kts`), so a build needs the git history.
 - The Kotlin stdlib comes from the server through the `libraries` entry of `paper/src/main/resources/plugin.yml`.
 - CI: `build.yml` runs `./gradlew build` on `master` and tags (tags: draft release). `quality.yml` runs
   `.github/scripts/check-rules.sh` (greps forbidden patterns) and `./gradlew build detektMain
@@ -62,6 +62,10 @@ matching page when behaviour that players see changes. The rules for editing it 
 
 ## Modules
 
+- `:api` is what other plugins compile against: interfaces and `MetroNetworkChangeEvent`. Keep it small
+  and additive: a removed or changed member breaks plugins that are already built. Signatures use only JDK, Bukkit and
+  own types, never Kotlin ones such as `Pair` or lambdas. `:core` implements it in `snapshot/`, `:paper` registers it in
+  `ApiService`.
 - `:core` has the platform-free logic: geometry, data model, routing, rebuild, ride logic, stored files.
 - `:paper` has everything that touches the server: commands, listeners, menus, the cart adapter, chunk loading.
 - Both use the same package names. A class belongs in `:core` as soon as it needs no server type, and its tests go
@@ -99,6 +103,7 @@ Read these before changing the named code. Only the nested `CLAUDE.md` files loa
   `Ride`, `SpeedProfile`, `Steering`, `StallTracker`, chunk holds, `players.yml` or rider rescue.
 - `docs/architecture/editing-and-debug.md`: when changing `EditManager`, editor menus, `PointEditor`, `HoverLabel`,
   command permissions, `DebugLog`, `DebugHub`, `/metro debug` or the `protection` package.
+- `docs/api.md`: when changing `:api`, `snapshot/` or `ApiService`. It is written for authors of other plugins.
 - `wiki/CLAUDE.md`: when editing `wiki/**`; it loads automatically in that directory.
 - `core/CLAUDE.md`: `:core` rules, YAML format, test helpers. `paper/CLAUDE.md`: `:paper` rules, commands, `lang.yml`,
   `config.yml`.

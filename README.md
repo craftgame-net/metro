@@ -51,6 +51,10 @@ crowbar.
 - `metro.debug` watch debug logging (default: operators)
 - `metro.admin` all of the above (default: operators)
 
+## API
+
+Other plugins can read the lines, stations and tracks and follow changes. See [docs/api.md](docs/api.md).
+
 ## Building
 
 Needs JDK 25.

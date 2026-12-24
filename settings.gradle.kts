@@ -1,3 +1,3 @@
 rootProject.name = "Metro"
 
-include("core", "paper")
+include("api", "core", "paper")

@@ -1,6 +1,7 @@
 package net.craftgame.metro
 
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
+import net.craftgame.metro.api.ApiService
 import net.craftgame.metro.command.MetroCommand
 import net.craftgame.metro.config.MetroConfig
 import net.craftgame.metro.data.DataStore
@@ -140,6 +141,7 @@ class MetroPlugin : JavaPlugin() {
         controller = CartController(this).also { it.start() }
         networkPreview.start()
         protectionPreview.start()
+        ApiService(this).start()
 
         server.pluginManager.registerEvents(EditListener(this), this)
         server.pluginManager.registerEvents(InteractListener(this), this)

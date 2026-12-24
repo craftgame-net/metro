@@ -3,16 +3,20 @@ plugins {
     id("dev.detekt")
 }
 
-/** The `:core` jar, unpacked into the plugin jar so the server needs no extra library. */
+/** The `:api` and `:core` jars, unpacked into the plugin jar so the server needs no extra library. */
 val bundled: Configuration by configurations.creating {
     isTransitive = false
 }
 
+val paperApi: String by rootProject.extra
+
 dependencies {
+    implementation(project(":api"))
     implementation(project(":core"))
+    bundled(project(":api"))
     bundled(project(":core"))
-    compileOnly("io.papermc.paper:paper-api:26.1.2.build.74-stable")
-    testImplementation("io.papermc.paper:paper-api:26.1.2.build.74-stable")
+    compileOnly(paperApi)
+    testImplementation(paperApi)
 }
 
 detekt {
